@@ -95,7 +95,7 @@ export function SearchOverlay() {
                 <>
                   {results.length > 0 ? (
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-[#1A1A1A]/50 mb-6 font-sans">
+                      <p aria-live="polite" aria-atomic="true" className="text-[10px] uppercase tracking-[0.2em] font-medium text-[#1A1A1A]/50 mb-6 font-sans">
                         Showing {results.length} result{results.length === 1 ? '' : 's'} for "{query}"
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
