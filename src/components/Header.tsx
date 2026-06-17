@@ -97,7 +97,7 @@ export function Header() {
       <div className={`max-w-7xl mx-auto px-5 sm:px-6 w-full flex items-center justify-between transition-[height] duration-300 ${isScrolled ? 'h-14' : 'h-16'}`}>
         {/* Mobile Menu */}
         <div className="flex-1 lg:hidden">
-          <button className="p-2 -ml-2 hover:bg-[#2c2826]/5 rounded-full transition-colors" aria-label="Menu" onClick={() => setIsMenuOpen(true)}>
+          <button className="p-2 -ml-2 hover:bg-[#2c2826]/5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8a4f48] focus-visible:ring-offset-2" aria-label="Menu" onClick={() => setIsMenuOpen(true)}>
             <Menu className="w-5 h-5 text-[#2c2826]" />
           </button>
         </div>
@@ -191,7 +191,7 @@ export function Header() {
           <button 
             type="button"
             onClick={() => setIsLoyaltyOpen(true)}
-            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-[#ede0c8]/60 hover:bg-[#ede0c8] rounded-full cursor-pointer transition-all duration-200 outline-none"
+            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-[#ede0c8]/60 hover:bg-[#ede0c8] rounded-full cursor-pointer transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8a4f48] focus-visible:ring-offset-2"
             title={`You have ${coins} Aabnoor Coins. Click to learn how to redeem!`} 
             aria-label={`${siteName} Coins`}
           >
@@ -202,7 +202,7 @@ export function Header() {
 
           {settings.enableWishlistFeature !== false && (
           <button
-            className="relative flex p-2 hover:bg-[#2c2826]/5 rounded-full transition-colors cursor-pointer"
+            className="relative flex p-2 hover:bg-[#2c2826]/5 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8a4f48] focus-visible:ring-offset-2"
             aria-label="Wishlist"
             onClick={() => navigate('/wishlist')}
           >
@@ -217,14 +217,14 @@ export function Header() {
 
           <button
             onClick={() => currentUser ? navigate('/profile') : setIsLoginOpen(true)}
-            className="hidden md:flex p-2 hover:bg-[#2c2826]/5 rounded-full transition-colors cursor-pointer"
+            className="hidden md:flex p-2 hover:bg-[#2c2826]/5 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8a4f48] focus-visible:ring-offset-2"
             aria-label="User Account"
           >
             <User className="w-5 h-5 text-[#2c2826]" />
           </button>
 
           <button 
-            className="flex items-center gap-2 hover:bg-[#2c2826]/5 p-2 rounded-full transition-colors cursor-pointer"
+            className="flex items-center gap-2 hover:bg-[#2c2826]/5 p-2 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8a4f48] focus-visible:ring-offset-2"
             aria-label="Cart"
             onClick={() => setIsCartOpen(true)}
           >
