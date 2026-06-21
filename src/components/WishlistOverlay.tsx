@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Heart, ShoppingBag } from 'lucide-react';
 import { useUI } from '../UIContext';
@@ -10,6 +10,27 @@ export function WishlistOverlay() {
   const { isWishlistOpen, setIsWishlistOpen } = useUI();
   const { wishlist, removeFromWishlist } = useWishlist();
   const { addToCart } = useCart();
+
+  // Prevent background scrolling when open
+  useEffect(() => {
+    if (isWishlistOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => { document.body.style.overflow = 'unset'; };
+  }, [isWishlistOpen]);
+
+  // Handle ESC key to close wishlist
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsWishlistOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [setIsWishlistOpen]);
 
   return (
     <AnimatePresence>
@@ -34,6 +55,7 @@ export function WishlistOverlay() {
               <button 
                 onClick={() => setIsWishlistOpen(false)}
                 className="p-2 hover:bg-[#1A1A1A]/5 rounded-sm transition-colors text-[#1A1A1A]"
+                aria-label="Close wishlist"
               >
                 <X className="w-5 h-5" />
               </button>

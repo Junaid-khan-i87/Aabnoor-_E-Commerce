@@ -16,7 +16,7 @@ import { getShopHref, withProductCounts } from '../data/categories';
 export function Header() {
   const { setIsCartOpen, cartCount } = useCart();
   const { scrollToShopAndFilter, activeCategory } = useCategory();
-  const { setIsMenuOpen, setIsLoginOpen } = useUI();
+  const { setIsMenuOpen, setIsLoginOpen, setIsWishlistOpen } = useUI();
   const { coins } = useLoyalty();
   const { siteName, bannerText, isBannerActive, currentUser, settings } = useSite();
   const { productsList } = useProducts();
@@ -204,7 +204,7 @@ export function Header() {
           <button
             className="relative flex p-2 hover:bg-[#2c2826]/5 rounded-full transition-colors cursor-pointer"
             aria-label="Wishlist"
-            onClick={() => navigate('/wishlist')}
+            onClick={() => setIsWishlistOpen(true)}
           >
             <Heart className="w-5 h-5 text-[#2c2826]" />
             {wishlist.length > 0 && (
