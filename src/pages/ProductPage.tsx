@@ -1269,16 +1269,20 @@ export function ProductPage() {
 }
 
 function AccordionItem({ title, isOpen, onClick, children }: { title: string, isOpen: boolean, onClick: () => void, children: React.ReactNode }) {
+  const contentId = `accordion-content-${title.toLowerCase().replace(/\s+/g, '-')}`;
   return (
     <div className="border-b border-[#1A1A1A]/10">
       <button 
         onClick={onClick}
-        className="w-full flex items-center justify-between py-6 group cursor-pointer"
+        aria-expanded={isOpen}
+        aria-controls={contentId}
+        className="w-full flex items-center justify-between py-6 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CDA185]/50 focus-visible:rounded"
       >
         <span className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#1A1A1A] group-hover:text-[#1A1A1A]/60 transition-colors">{title}</span>
-        {isOpen ? <ChevronUp className="w-4 h-4 text-[#1A1A1A]" /> : <ChevronDown className="w-4 h-4 text-[#1A1A1A]" />}
+        {isOpen ? <ChevronUp className="w-4 h-4 text-[#1A1A1A]" aria-hidden="true" /> : <ChevronDown className="w-4 h-4 text-[#1A1A1A]" aria-hidden="true" />}
       </button>
       <div 
+        id={contentId}
         className={`overflow-hidden transition-all duration-300 ease-in-out font-sans text-sm text-[#1A1A1A]/70 leading-relaxed ${isOpen ? 'max-h-96 pb-6 opacity-100' : 'max-h-0 opacity-0'}`}
       >
         {children}
