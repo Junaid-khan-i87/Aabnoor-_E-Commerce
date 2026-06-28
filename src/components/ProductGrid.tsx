@@ -273,7 +273,7 @@ export function ProductGrid() {
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 border rounded-full whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`px-4 py-2 border rounded-full whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CDA185] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F9F7F2] ${
                     activeCategory === cat 
                       ? 'border-[#1A1A1A] bg-[#1A1A1A] text-[#F9F7F2]' 
                       : 'border-[#1A1A1A]/10 text-[#1A1A1A] hover:border-[#1A1A1A] hover:bg-[#1A1A1A]/5'
@@ -294,7 +294,7 @@ export function ProductGrid() {
                   <button
                     key={sub}
                     onClick={() => setActiveSubCategory(sub)}
-                    className={`px-3 py-1.5 border rounded-full whitespace-nowrap transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 border rounded-full whitespace-nowrap transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CDA185] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F9F7F2] ${
                       activeSubCategory === sub
                         ? 'border-[#CDA185] bg-[#CDA185] text-white'
                         : 'border-[#1A1A1A]/10 text-[#1A1A1A]/60 hover:border-[#1A1A1A] hover:text-[#1A1A1A]'
@@ -327,11 +327,12 @@ export function ProductGrid() {
                 In Stock
               </label>
               <div className="flex items-center gap-2">
-                <span className="text-[#1A1A1A]/60">Sort By:</span>
+                <label htmlFor="sort-by-select" className="text-[#1A1A1A]/60">Sort By:</label>
                 <select 
+                  id="sort-by-select"
                   value={sortBy} 
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-transparent border-b border-[#1A1A1A] text-[#1A1A1A] outline-none pb-1 font-bold cursor-pointer"
+                  className="bg-transparent border-b border-[#1A1A1A] text-[#1A1A1A] outline-none pb-1 font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-[#CDA185] focus-visible:ring-offset-2 rounded-sm"
                 >
                   <option value="popular">Popular (Rating)</option>
                   <option value="newest">Newest Arrival</option>

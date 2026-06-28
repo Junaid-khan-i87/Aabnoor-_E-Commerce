@@ -72,7 +72,7 @@ export function SearchOverlay() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="max-w-7xl mx-auto w-full px-6 flex items-center gap-4 h-24 border-b border-[#1A1A1A]/10">
-              <Search className="w-6 h-6 text-[#1A1A1A]/50 hidden md:block" />
+              <Search className="w-6 h-6 text-[#1A1A1A]/50 hidden md:block" aria-hidden="true" />
               <input 
                 autoFocus
                 type="text" 
@@ -80,6 +80,7 @@ export function SearchOverlay() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="flex-1 bg-transparent text-xl md:text-2xl font-serif italic outline-none placeholder:text-[#1A1A1A]/30 text-[#1A1A1A]"
+                aria-label="Search products"
               />
               <button 
                 onClick={() => setIsSearchOpen(false)} 
