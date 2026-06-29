@@ -8,3 +8,6 @@
 ## 2024-06-05 - Add visual loading state to Auth buttons
 **Learning:** Adding visual loading spinners (like `Loader2` with `animate-spin`) next to "Please wait..." text provides clear, immediate feedback for asynchronous operations, preventing user confusion or multiple clicks.
 **Action:** Always include both disabled state and a visual indicator (like a spinner) in addition to text changes when submitting forms or performing async actions.
+2024-06-29 - Missing aria-labels in Overlay Components
+Learning: Several overlay components (like WishlistOverlay) use icon-only close buttons (<X />) that lack aria-labels, which makes them inaccessible to screen readers.
+Action: When editing overlays or modal components in this application, proactively check for icon-only close buttons and add appropriate aria-labels.
