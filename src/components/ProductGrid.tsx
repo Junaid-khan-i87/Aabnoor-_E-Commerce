@@ -326,19 +326,20 @@ export function ProductGrid() {
                 />
                 In Stock
               </label>
-              <div className="flex items-center gap-2">
+              <label htmlFor="sort-by" className="flex items-center gap-2">
                 <span className="text-[#1A1A1A]/60">Sort By:</span>
                 <select 
+                  id="sort-by"
                   value={sortBy} 
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-transparent border-b border-[#1A1A1A] text-[#1A1A1A] outline-none pb-1 font-bold cursor-pointer"
+                  className="bg-transparent border-b border-[#1A1A1A] text-[#1A1A1A] outline-none pb-1 font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:rounded-sm focus-visible:outline-none"
                 >
                   <option value="popular">Popular (Rating)</option>
                   <option value="newest">Newest Arrival</option>
                   <option value="low-to-high">Price: Low to High</option>
                   <option value="high-to-low">Price: High to Low</option>
                 </select>
-              </div>
+              </label>
             </div>
           </div>
         </div>
