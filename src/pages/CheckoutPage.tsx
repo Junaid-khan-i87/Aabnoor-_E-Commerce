@@ -296,8 +296,9 @@ export function CheckoutPage() {
             <div className="space-y-6">
               <h3 className="font-sans text-xs uppercase font-bold tracking-widest text-[#1A1A1A] border-b border-[#1A1A1A]/10 pb-4">Contact Details</h3>
               <div>
-                <label className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">Full Name <span className="lowercase font-normal text-red-500 tracking-normal">*</span></label>
+                <label htmlFor="checkout-name" className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">Full Name <span className="lowercase font-normal text-red-500 tracking-normal">*</span></label>
                 <input 
+                  id="checkout-name"
                   type="text"
                   name="name"
                   required
@@ -306,8 +307,9 @@ export function CheckoutPage() {
                 />
               </div>
               <div>
-                <label className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">Email <span className="lowercase font-normal opacity-70 tracking-normal">(optional)</span></label>
+                <label htmlFor="checkout-email" className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">Email <span className="lowercase font-normal opacity-70 tracking-normal">(optional)</span></label>
                 <input 
+                  id="checkout-email"
                   type="email"
                   name="email"
                   value={currentUser || ''}
@@ -316,8 +318,9 @@ export function CheckoutPage() {
                 />
               </div>
               <div>
-                <label className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">Phone <span className="lowercase font-normal text-red-500 tracking-normal">*</span></label>
+                <label htmlFor="checkout-phone" className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">Phone <span className="lowercase font-normal text-red-500 tracking-normal">*</span></label>
                 <input 
+                  id="checkout-phone"
                   type="tel"
                   name="phone"
                   required
@@ -328,8 +331,9 @@ export function CheckoutPage() {
 
               <h3 className="font-sans text-xs uppercase font-bold tracking-widest text-[#1A1A1A] border-b border-[#1A1A1A]/10 pb-4 mt-12">Shipping Address</h3>
               <div>
-                <label className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">Home / Street Address <span className="lowercase font-normal text-red-500 tracking-normal">*</span></label>
+                <label htmlFor="checkout-home" className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">Home / Street Address <span className="lowercase font-normal text-red-500 tracking-normal">*</span></label>
                 <input 
+                  id="checkout-home"
                   type="text"
                   name="home"
                   required
@@ -339,8 +343,9 @@ export function CheckoutPage() {
               </div>
               <div className="grid grid-cols-2 gap-6">
                 <div>
-                  <label className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">State <span className="lowercase font-normal text-red-500 tracking-normal">*</span></label>
+                  <label htmlFor="checkout-state" className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">State <span className="lowercase font-normal text-red-500 tracking-normal">*</span></label>
                   <input 
+                    id="checkout-state"
                     type="text"
                     name="state"
                     required
@@ -349,8 +354,9 @@ export function CheckoutPage() {
                   />
                 </div>
                 <div>
-                  <label className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">Country <span className="lowercase font-normal text-red-500 tracking-normal">*</span></label>
+                  <label htmlFor="checkout-country" className="block font-sans text-[10px] uppercase font-bold tracking-widest text-[#1A1A1A]/70 mb-2">Country <span className="lowercase font-normal text-red-500 tracking-normal">*</span></label>
                   <input 
+                    id="checkout-country"
                     type="text"
                     name="country"
                     required
@@ -485,9 +491,10 @@ export function CheckoutPage() {
               {/* Coupon inputs */}
               {canUseCoupons && (
               <div className="mb-6 space-y-2 pb-6 border-b border-[#1A1A1A]/10">
-                <label className="block font-sans text-[9px] uppercase font-bold tracking-widest text-[#1A1A1A]/50">Discount Code / Voucher</label>
+                <label htmlFor="checkout-coupon" className="block font-sans text-[9px] uppercase font-bold tracking-widest text-[#1A1A1A]/50">Discount Code / Voucher</label>
                 <div className="flex gap-2">
                   <input 
+                    id="checkout-coupon"
                     type="text" 
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
