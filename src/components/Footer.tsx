@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSite } from '../SiteContext';
 import { Link } from 'react-router-dom';
-import { Instagram, Facebook, Twitter, MessageCircle } from 'lucide-react';
+import { Instagram, Facebook, Twitter, MessageCircle, Loader2 } from 'lucide-react';
 import { useUI } from '../UIContext';
 import { SUPPORT_EMAIL } from '../SiteContext';
 import { getShopHref, withProductCounts } from '../data/categories';
@@ -13,6 +13,7 @@ export function Footer() {
   const { productsList } = useProducts();
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const footerCategories = withProductCounts(productsList).filter((category) => !category.isSale).slice(0, 4);
 
   const handleSubscribe = (e: React.FormEvent) => {
@@ -23,8 +24,15 @@ export function Footer() {
         addToast('Please enter a valid email address.', 'error');
         return;
       }
-      setIsSubscribed(true);
-      addToast('Thank you for subscribing to Aabnoor updates.', 'success');
+
+      setIsSubmitting(true);
+
+      // Simulate network request for UX feedback
+      setTimeout(() => {
+        setIsSubmitting(false);
+        setIsSubscribed(true);
+        addToast('Thank you for subscribing to Aabnoor updates.', 'success');
+      }, 800);
     }
   };
 
@@ -138,9 +146,17 @@ export function Footer() {
                   />
                   <button 
                     type="submit"
-                    className="bg-[#faf6f1] px-4 font-sans text-[10px] uppercase tracking-[0.2em] font-bold text-[#2c2826] hover:bg-[#ede0c8] focus-visible:bg-[#ede0c8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2c2826] transition-colors cursor-pointer"
+                    disabled={isSubmitting}
+                    className="bg-[#faf6f1] px-4 font-sans text-[10px] uppercase tracking-[0.2em] font-bold text-[#2c2826] hover:bg-[#ede0c8] focus-visible:bg-[#ede0c8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2c2826] transition-colors cursor-pointer disabled:opacity-80 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
                   >
-                    Join
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                        Joining
+                      </>
+                    ) : (
+                      "Join"
+                    )}
                   </button>
                 </form>
               </>
